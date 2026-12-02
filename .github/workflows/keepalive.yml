@@ -1,7 +1,7 @@
 name: keepalive
 on:
   schedule:
-    - cron: "0 9 * * *"
+    - cron: "0 9 * * *"   # every day, 09:00 UTC: keeps the free Supabase project active
   workflow_dispatch: {}
 jobs:
   ping:
