@@ -4,7 +4,7 @@
 // Answer: {src:"up", url, expiresIn}  or  {src:"yt", ytId}  or  {error:"locked"} (403).
 // A storage switched OFF (active = false) still plays: "off" only stops new uploads.
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { credsFor, cors, isUuid, json, PLAY_TTL_SECONDS, presign } from "../_shared/r2.ts";
+import { credsFor, cors, isUuid, json, PLAY_TTL_SECONDS, presign } from "../_shared/b2.ts";
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });

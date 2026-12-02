@@ -20,9 +20,9 @@ insert into auth.users(id) values ('00000000-0000-0000-0000-0000000000a9') on co
 update public.profiles set role = 'teacher' where id = '00000000-0000-0000-0000-0000000000a1';
 update public.profiles set role = 'admin'   where id = '00000000-0000-0000-0000-0000000000a9';
 insert into public.storages(id, name, endpoint, bucket, account_ref, secret_name, sort_order) values
- ('s-a', 'Storage A',                'https://acct1.r2.cloudflarestorage.com', 'vid-a', 'acct1', 'R2_A', 1),
- ('s-b', 'Storage B',                'https://acct2.r2.cloudflarestorage.com', 'vid-b', 'acct2', 'R2_B', 2),
- ('s-c', 'Storage C (same account as A)', 'https://acct1.r2.cloudflarestorage.com', 'vid-c', 'acct1', 'R2_C', 3);
+ ('s-a', 'Storage A',                'https://s3.us-west-004.backblazeb2.com', 'vid-a', 'acct1', 'B2_A', 1),
+ ('s-b', 'Storage B',                'https://s3.us-west-004.backblazeb2.com', 'vid-b', 'acct2', 'B2_B', 2),
+ ('s-c', 'Storage C (same account as A)', 'https://s3.us-west-004.backblazeb2.com', 'vid-c', 'acct1', 'B2_C', 3);
 insert into public.lessons(id, owner, title, src) values
  ('aaaaaaaa-0000-0000-0000-000000000001', '00000000-0000-0000-0000-0000000000a1', 'up1', 'up'),
  ('aaaaaaaa-0000-0000-0000-000000000002', '00000000-0000-0000-0000-0000000000a1', 'up2', 'up'),
@@ -32,7 +32,7 @@ insert into public.lessons(id, owner, title, src) values
 
 -- ---------- 1) the limit cannot be raised, secrets are only names ----------
 do $$ begin
-  insert into public.storages(name, endpoint, bucket, account_ref, secret_name, limit_bytes) values ('x','e','b','z','R2_Z', 8589934593);
+  insert into public.storages(name, endpoint, bucket, account_ref, secret_name, limit_bytes) values ('x','e','b','z','B2_Z', 8589934593);
   raise exception 'FAIL: a limit above 8 GiB was accepted';
 exception when check_violation then raise notice 'PASS: limit above 8 GiB refused'; end $$;
 do $$ begin
@@ -172,7 +172,7 @@ do $$ declare n int; begin delete from public.lessons where id = 'aaaaaaaa-0000-
   if n <> 1 then raise exception 'FAIL: teacher could not delete his lesson'; end if; raise notice 'PASS: teacher deleted his lesson'; end $$;
 reset role;
 select t.ok('the lesson file is queued for deletion', (select count(*) from public.file_delete_queue where status = 'pending' and size_bytes = 524288000) = 1);
-select t.ok('space still counted until R2 confirms', (select used_bytes from public.storages where id = 's-b') = 524288000);
+select t.ok('space still counted until B2 confirms', (select used_bytes from public.storages where id = 's-b') = 524288000);
 set role service_role;
 select id as qid3 from public.queue_next(10) \gset
 select t.ok('after the confirmed delete the space is free', public.queue_done(:qid3) and (select used_bytes from public.storages where id = 's-b') = 0);

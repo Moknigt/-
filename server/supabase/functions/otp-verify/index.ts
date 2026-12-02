@@ -1,6 +1,6 @@
 // Edge Function "otp-verify" (deploy with --no-verify-jwt). Body: {phone, code}.
 // Right code -> {ok:true, token}: a one-time token the app puts in the sign-up (user metadata "phone_token"); handle_new_user() checks and uses it up.
-// Wrong / old code -> {ok:false, reason: wrong | expired | locked | waiting}  (waiting = the student's WhatsApp message did not arrive yet). Same OTP_PEPPER secret as wa-webhook.
+// Wrong / old code -> {ok:false, reason: wrong | expired | locked | waiting}  (waiting = the student has not tapped "Send the code" in the Telegram bot yet). Same OTP_PEPPER secret as tg-webhook.
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, apikey, content-type", "Content-Type": "application/json" };

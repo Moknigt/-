@@ -1,16 +1,16 @@
--- STEP 3 of 3, PART 1 of 4 (storages on Cloudflare R2: the HARD LIMIT lives here). Run AFTER 001_accounts.sql (002 is independent).
+-- STEP 3 of 3, PART 1 of 4 (storages on Backblaze B2: the HARD LIMIT lives here). Run AFTER 001_accounts.sql (002 is independent).
 -- Part 2 = the four Edge Functions (upload-url, upload-complete, play-url, purge-deleted), part 3 = the apps, part 4 = STORAGES_SETUP.md.
 --
--- WHY THIS FILE IS STRICT: Cloudflare R2 has NO spending cap of its own. Its free tier is 10 GB-month PER CLOUDFLARE ACCOUNT (not per bucket),
+-- WHY THIS FILE IS STRICT: Backblaze B2 has NO spending cap of its own. Its free tier is 10 GB-month PER BACKBLAZE ACCOUNT (not per bucket),
 -- so every byte that goes in must be accounted for HERE, before the app is given an upload link:
 --   * 8 GiB per storage   : CHECK on storages.limit_bytes (nobody can raise it, not even the admin) + the reserve function + a trigger.
 --   * 8 GiB per account   : all storages with the same account_ref together (they share ONE free 10 GB).
 --   * 1 GiB per file      : max_file_bytes().
 --   * space is RESERVED first (atomic, row lock + advisory lock per account); a reservation that is never completed expires after 2 hours.
 --   * the actual size is checked after the upload; a bigger or orphan file is counted and queued for deletion, never trusted.
---   * used_bytes only goes down after R2 really deleted the file (queue_done). A file that cannot be deleted keeps counting.
+--   * used_bytes only goes down after B2 really deleted the file (queue_done). A file that cannot be deleted keeps counting.
 --   * reconcile_storage compares our counter with the real bucket size and switches the storage OFF when they disagree or it is nearly full.
--- R2 keys are NEVER in a table: secret_name is only the NAME PREFIX of the Edge Function secrets (R2_A -> R2_A_ACCESS_KEY_ID, R2_A_SECRET_ACCESS_KEY).
+-- B2 keys are NEVER in a table: secret_name is only the NAME PREFIX of the Edge Function secrets (B2_A -> B2_A_ACCESS_KEY_ID, B2_A_SECRET_ACCESS_KEY).
 -- Every function below is service_role only (the Edge Functions). The apps only READ the safe columns of storages.
 
 -- ---------- the numbers (the Edge Functions use the same ones) ----------
@@ -21,10 +21,10 @@ create or replace function public.max_file_bytes()    returns bigint language sq
 create table if not exists public.storages (
   id text primary key default gen_random_uuid()::text,       -- text on purpose: lesson_sources.storage_id (step 1) is text
   name text not null,
-  kind text not null default 'r2' check (kind = 'r2'),
-  endpoint text not null,                                    -- https://<cloudflare-account-id>.r2.cloudflarestorage.com
+  kind text not null default 'b2' check (kind = 'b2'),
+  endpoint text not null,                                    -- https://s3.<region>.backblazeb2.com
   bucket text not null,                                      -- a PRIVATE bucket (never public)
-  account_ref text not null check (length(account_ref) between 1 and 64),   -- the Cloudflare account id: same value = same free 10 GB
+  account_ref text not null check (length(account_ref) between 1 and 64),   -- the Backblaze account id: same value = same free 10 GB
   secret_name text not null check (secret_name ~ '^[A-Z][A-Z0-9_]{1,31}$'),  -- NAME prefix of the secrets, never a key
   limit_bytes bigint not null default 8589934592 check (limit_bytes > 0 and limit_bytes <= 8589934592),   -- HARD: 8 GiB at most
   used_bytes bigint not null default 0 check (used_bytes >= 0),
@@ -81,7 +81,7 @@ create table if not exists public.stored_files (
   primary key (storage_id, storage_key)
 );
 
--- ---------- delete queue: deleting a lesson (or replacing its file) also deletes the file in R2 ----------
+-- ---------- delete queue: deleting a lesson (or replacing its file) also deletes the file in B2 ----------
 create table if not exists public.file_delete_queue (
   id bigint generated always as identity primary key,
   storage_id text not null references public.storages(id),
@@ -206,7 +206,7 @@ begin
 
   -- first active storage with room. Per candidate: lock the ACCOUNT, check the account total, then an atomic conditional UPDATE.
   for s in select id, account_ref from public.storages where active order by sort_order, created_at, id loop
-    perform pg_advisory_xact_lock(hashtextextended('r2acct:' || s.account_ref, 0));
+    perform pg_advisory_xact_lock(hashtextextended('b2acct:' || s.account_ref, 0));
     select coalesce(sum(used_bytes + reserved_bytes), 0) into acct from public.storages where account_ref = s.account_ref;
     if acct + p_size > public.storage_cap_bytes() then continue; end if;
     update public.storages set reserved_bytes = reserved_bytes + p_size
@@ -301,7 +301,7 @@ language sql security definer set search_path = public as $$
    order by id limit greatest(least(coalesce(p_limit, 20), 100), 1)
 $$;
 
--- R2 confirmed the delete (or the object was already gone): NOW the space comes back. Safe to call twice.
+-- B2 confirmed the delete (or the object was already gone): NOW the space comes back. Safe to call twice.
 create or replace function public.queue_done(p_id bigint) returns boolean
 language plpgsql security definer set search_path = public as $$
 declare q public.file_delete_queue;
@@ -326,7 +326,7 @@ end $$;
 -- ---------- 4) reconcile: our counter vs the REAL size of the bucket (purge-deleted lists the bucket right before calling this) ----------
 -- Switches the storage OFF when: the real size is within 512 MiB of its limit, or the two numbers disagree by more than 256 MiB
 -- (+ what is in flight: open reservations and files completed / deleted in the last 10 minutes). Also switches OFF every storage of the
--- same Cloudflare account when the account total is within 512 MiB of the 8 GiB account cap. Only the admin (active = true) turns it back on.
+-- same Backblaze account when the account total is within 512 MiB of the 8 GiB account cap. Only the admin (active = true) turns it back on.
 create or replace function public.reconcile_storage(p_storage text, p_actual_bytes bigint) returns json
 language plpgsql security definer set search_path = public as $$
 declare st public.storages; drift bigint; tol bigint; recent bigint; acct bigint; killed boolean := false; killed_acct boolean := false;

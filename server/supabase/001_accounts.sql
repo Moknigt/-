@@ -1,5 +1,5 @@
 -- STEP 1 of 3 (accounts, content, lock, manual grants). Run in Supabase: SQL Editor -> paste -> Run.
--- Step 2 (payments, Paymob) = 002_payments.sql, step 3 (storages / R2) = 003_storages.sql  (NOT written yet).
+-- Step 2 (payments, Paymob) = 002_payments.sql, step 3 (storages / B2) = 003_storages.sql  (NOT written yet).
 -- The lock lives HERE (row level security + functions), not in the app screens.
 
 -- ---------- profiles (one row per auth user) ----------
@@ -79,7 +79,7 @@ create table if not exists public.lessons (
 create table if not exists public.lesson_sources (
   lesson_id uuid primary key references public.lessons(id) on delete cascade,
   yt_id text not null default '',
-  storage_id text,     -- step 3: which storage (R2 account) holds the file
+  storage_id text,     -- step 3: which storage (B2 account) holds the file
   storage_key text     -- step 3: object key inside that storage
 );
 

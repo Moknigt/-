@@ -1,10 +1,10 @@
-// Edge Function "upload-url" (verify JWT: ON). Teacher / admin asks for a direct-to-R2 upload link for ONE lesson video.
+// Edge Function "upload-url" (verify JWT: ON). Teacher / admin asks for a direct-to-B2 upload link for ONE lesson video.
 // Body: {lessonId, sizeBytes, ext?}.  Answer: {reservationId, uploadUrl, method:"PUT", expiresIn, sizeBytes}  or  {error: <reason>} (+ maxBytes when too_large).
 // The teacher id comes from the VERIFIED JWT, never from the body. The space is reserved in Postgres BEFORE any link exists.
-// The link is a presigned PUT with a SIGNED Content-Length = the reserved size and a lifetime <= 1 hour: R2 itself refuses any other size.
+// The link is a presigned PUT with a SIGNED Content-Length = the reserved size and a lifetime <= 1 hour: B2 itself refuses any other size.
 // Secrets: <secret_name>_ACCESS_KEY_ID / <secret_name>_SECRET_ACCESS_KEY per storage (see STORAGES_SETUP.md). SUPABASE_* are provided by Supabase.
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { credsFor, cors, isUuid, json, MAX_FILE_BYTES, presign, REASON_STATUS, UPLOAD_TTL_SECONDS } from "../_shared/r2.ts";
+import { credsFor, cors, isUuid, json, MAX_FILE_BYTES, presign, REASON_STATUS, UPLOAD_TTL_SECONDS } from "../_shared/b2.ts";
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });

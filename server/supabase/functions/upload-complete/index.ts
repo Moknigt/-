@@ -1,4 +1,4 @@
-// Edge Function "upload-complete" (verify JWT: ON). Called by the app after the PUT to R2 finished (or to CANCEL).
+// Edge Function "upload-complete" (verify JWT: ON). Called by the app after the PUT to B2 finished (or to CANCEL).
 // Body: {reservationId}  -> finish.   {reservationId, cancel:true} -> cancel.
 // Finish: HEAD on the object, the REAL size goes to complete_upload (null = no object). The database decides:
 //   ok -> the file is counted and attached to the lesson. Rejected (too big / expired / lesson deleted) -> the object is deleted here at once
@@ -7,7 +7,7 @@
 //   purge-deleted finds the orphan and removes it, and reconcile_storage corrects the counter.
 // The teacher id comes from the VERIFIED JWT. Nothing is logged.
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { credsFor, cors, deleteObject, headSize, isUuid, json, REASON_STATUS } from "../_shared/r2.ts";
+import { credsFor, cors, deleteObject, headSize, isUuid, json, REASON_STATUS } from "../_shared/b2.ts";
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
@@ -50,7 +50,7 @@ Deno.serve(async (req) => {
     if (r.ok) return json({ ok: true, sizeBytes: r.sizeBytes ?? actual, ...(r.already ? { already: true } : {}) });
 
     if (r.deleteObject) {
-      // best effort, right now. Only when R2 confirms (or says 404) the queue row is closed and the space comes back.
+      // best effort, right now. Only when B2 confirms (or says 404) the queue row is closed and the space comes back.
       try {
         await deleteObject(st, creds, res.storage_key);
         const { data: q } = await db.from("file_delete_queue").select("id").eq("storage_id", res.storage_id).eq("storage_key", res.storage_key).eq("status", "pending").maybeSingle();

@@ -2,7 +2,7 @@
 // Protected by its own secret: the caller must send the header  x-purge-secret: <PURGE_SECRET>  (secret set in Edge Function secrets).
 // What it does, in this order (the order matters):
 //   1. expire_reservations()          : uploads never finished give their space back.
-//   2. delete queue                   : delete each queued object in R2 (404 = already gone = success) THEN queue_done (space comes back only after R2 confirmed);
+//   2. delete queue                   : delete each queued object in B2 (404 = already gone = success) THEN queue_done (space comes back only after B2 confirmed);
 //                                       a failure goes to queue_fail (10 failures = dead: it keeps counting, never forgotten silently).
 //   3. per storage: list the bucket   : the REAL total. Orphans (objects under v/ that the database does not know and that are older than 3 hours) are deleted,
 //                                       then reconcile_storage(storage, real total) compares with our counter and switches the storage OFF if they disagree or it is nearly full.
@@ -10,7 +10,7 @@
 //   4. storage_prune()                : old finished rows go (the free database is small).
 // Answer: counts only. Keys, URLs and object names are never returned or logged.
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { credsFor, cors, deleteObject, json, listAll } from "../_shared/r2.ts";
+import { credsFor, cors, deleteObject, json, listAll } from "../_shared/b2.ts";
 
 const ORPHAN_AGE_MS = 3 * 3600 * 1000;     // > upload link (1 h) + reservation (2 h)
 const MAX_QUEUE_ITEMS = 100;               // per run (the schedule repeats)

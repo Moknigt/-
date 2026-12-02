@@ -11,7 +11,7 @@ $P <<SQL
 delete from public.upload_reservations where storage_id = 's-race';
 delete from public.storages where id = 's-race';
 insert into public.storages(id, name, endpoint, bucket, account_ref, secret_name, sort_order, used_bytes)
-values ('s-race', 'Race', 'https://race.r2.cloudflarestorage.com', 'race', 'race-account', 'R2_RACE', -1, 8589934592 - 3 * $GIB);
+values ('s-race', 'Race', 'https://s3.us-west-004.backblazeb2.com', 'race', 'race-account', 'B2_RACE', -1, 8589934592 - 3 * $GIB);
 do \$\$ declare i int; u uuid; l uuid; begin
   for i in 1..8 loop
     u := format('00000000-0000-0000-0000-%s', lpad('c' || i, 12, '0'))::uuid;
