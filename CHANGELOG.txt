@@ -4,6 +4,7 @@ Release 137 (Android 1.8.53 build 63, iPhone 1.9.42 build 62, Windows 0.9.49) - 
   - TEACHER SIDE: no new screen. The teacher already opens paid content for a student from the student's row (release 35, grants 001 / 014, logged in 015). Only the labels changed: "Open (cash payment)" is now "Open (cash / manual payment)" and the mode name "Cash" is now "Cash / manual" (grant_cash, grant_mode_cash). The stored mode is still "cash", so no migration and no server change.
   - NEW STRINGS (ar + en, all three apps): pay_manual_sub, pay_manual_course, pay_manual_video, pay_manual_email, pay_manual_ok. Android: values/strings_v137.xml + values-en/strings_v137.xml; Windows json regenerated with tools/gen_resources.py; iPhone: end of both Localizable.strings.
   - SERVER: NO new migration. Reminder: a student needs BOTH the activation of release 130 (016) AND, for paid content, the teacher's grant.
+  - BUILD FIX (same release number, windows.zip re-packed): Windows TeacherShell.cs had two compile errors from release 136 - CS8209 (`_ = RefreshServerGrants(st)` on an async void method, now a plain call) and CS0104 (`Path` is ambiguous with System.Windows.Shapes.Path, now System.IO.Path). Payments.OnlineEnabled is static readonly instead of const to avoid warning CS0162.
   - Not compiled here (no Android / Xcode / .NET toolchain): the build is the first compile.
 
 Release 136 (iPhone 1.9.41 build 61 and Windows 0.9.48; Android 1.8.52 unchanged) - 2026-12-02
