@@ -1,3 +1,30 @@
+Release 165 (Windows 0.9.64; Android and iPhone unchanged) - 2026-12-04
+  - WINDOWS ONLY. Side bar (student, teacher, admin): the tab transitions of the preview page (معاينة انتقالات التابات) are now in the app: slide, stretch slide, flash, fade, wipe top-to-bottom, from the centre. Default = slide. The release 164 dots are kept as the 7th choice.
+  - Settings (left column, all roles) > "Tab transition" / "انتقال التابات": round pills to pick one; it applies at once, no screen rebuild. New Prefs.NavFxMode (key navfx).
+  - How: NavFx.Transition moves / clips the accent bar that already lives inside each NavButton (element "Fill"), so the tab text stays above the bar. slide + stretch draw the new tab under its neighbours while the bar travels. A newer click finishes the running one first. The Styles.xaml template is not changed.
+  - Files: Views/NavFx.cs, Core/Prefs.cs, Core/StringsExtra.cs (navfx_*), Views/SettingsPage.cs, App.xaml.cs (comment), NexoraEdu.csproj (0.9.64), VERSION.
+  - NOT compiled or run here (no .NET SDK): send any 'error CS' lines. Not seen on screen: the tab text turns white at once (the preview delays it a little).
+
+Release 164 (Windows 0.9.63; Android and iPhone unchanged) - 2026-12-04
+  - WINDOWS ONLY. Side bar (student, teacher, admin): when you change tab, the coloured bar of the old tab breaks into 22 small dots (theme colours) that scatter a little and fly to the new tab, about 0.4 s. New Views/NavFx.cs (one class handler on RadioButton.Checked for the NavButton style, registered in App.OnStartup); the shells are not changed. Not played on the first tab shown or right after a screen rebuild.
+  - Files: Views/NavFx.cs (new), App.xaml.cs, NexoraEdu.csproj (0.9.63), VERSION. NOT compiled: send any 'error CS' lines.
+
+Release 163 (Windows 0.9.62; Android and iPhone unchanged) - 2026-12-04
+  - WINDOWS ONLY. Settings (teacher, left column) > "Tile animation": Simple (default, release 162) or Classic (the old spring pop-in + light sweep + glow of the Quick access / content squares). Picking rebuilds the screen. The classic one keeps the cached glow from release 162, so it is lighter than before. New Prefs.ClassicAnim; texts in StringsExtra (anim_*).
+  - Files: Core/Prefs.cs, Core/StringsExtra.cs, Views/SettingsPage.cs, Views/Teacher/TeacherShell.cs, NexoraEdu.csproj (0.9.62), VERSION. NOT compiled: send any 'error CS' lines.
+
+Release 162 (Windows 0.9.61; Android 1.8.62 and iPhone 1.9.50 unchanged) - 2026-12-04
+  - WINDOWS ONLY, owner's list from 3 screenshots (no server, no SQL, no Android strings changed).
+  - COURSES screen (teacher): "add chapter" and "add lesson" are two equal buttons side by side. The lesson published / hidden control is the glass on/off switch (like the students list) with its label, instead of the small check box.
+  - HOME (inside a class): lighter. The official-exam average read the whole exam list once per student; now once in total. The three class squares on the gate get a cached glow (same look, not re-blurred on every animation frame).
+  - QUICK ACCESS (and the content squares): simple entrance = fade + 10 px rise (200 ms, 35 ms step), small press. No spring, no light sweep, no blurred glow. New GlassTiles.StyleSimple; GlassTiles.Make(..., simple: true) used by TeacherShell.Tile.
+  - TOP BUTTONS (minimize / maximize / close): now the colour of the chosen theme (p1, hover p2) with white icons, not fixed navy. Close keeps its red hover.
+  - GEAR: opens the settings like a square: the glass grows from the gear to the window, then the page shows (MainWindow.OpenSettings(fromTile)). Other ways in (Esc / back / the settings row) are unchanged.
+  - SOUNDS (settings, left column): one switch for all sounds; entry sound (Default / Success / Open / Win / Notice / Soft) and tap sound (Default / Select / Soft / On), each plays once when picked. New Prefs.SoundOn / SoundFor, Sfx.Chosen / Sfx.Preview.
+  - THEMES: 12 new (sky, mint, coral, lavender, peach, forest, midnight, ruby, amber, teal, graphite, berry) = 24 in total. Colours in the new Themes/Colors.Extra.xaml (merged in App.xaml); names + the new sound texts in the new Core/StringsExtra.cs, so the generated strings.*.json and Colors.*.xaml stay equal to the Android generator (gen_resources.py --check is not affected). They have no own window icon (normal icon).
+  - Files: Views/Teacher/TeacherShell.cs, Views/GlassTile.cs, Views/GearButton.cs, Views/SettingsPage.cs, MainWindow.xaml, MainWindow.xaml.cs, Core/Prefs.cs, Core/Sfx.cs, Core/Accents.cs, Core/Strings.cs, Core/StringsExtra.cs (new), Themes/Colors.Extra.xaml (new), App.xaml, NexoraEdu.csproj (0.9.61), VERSION, README.md.
+  - NOT compiled or run here (no .NET SDK): GitHub Actions is the first compile; send any 'error CS' lines. Not seen on screen: the top-button colour is my reading of "top bar same colour as the app"; if you meant the whole 34 px strip, tell me what colour it shows vs the page.
+
 Release 161 (Windows 0.9.60; Android 1.8.62 and iPhone 1.9.50 unchanged) - 2026-12-04
   - WINDOWS ONLY, second look pass (no new strings, no server, no SQL).
   - STUDENTS TAB (teacher): each student is now a roomy card like Android's studentCard: round letter, name, email + class; an activation row with a glass ON/OFF switch (new style GlassSwitch, Ui.GlassSwitch) instead of the square check box that sat at the far edge; a code row (code in monospace, new code, edit, delete). Tap on the card = the student's page. The not-activated students come first (Android order). The search box got a placeholder (hint_search_name). The status combo box "all states" (white bar) is gone: three round pills side by side = all / activated / not activated (new style Pill, Ui.Pills), the "activate" quick tile still opens with "not activated". When a filter is on, flipping a switch re-sorts the list after 280 ms (Android).
