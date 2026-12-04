@@ -1,5 +1,5 @@
 package=NexoraEdu-All
-release=165
-windows=0.9.64
-android=1.8.62
-ios=1.9.50
+release=190
+windows=0.9.86
+android=1.8.70
+ios=1.9.58
