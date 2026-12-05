@@ -131,3 +131,10 @@ Then confirm: the outer zip is `NexoraEdu-All-v<release>.zip`, `release=` in `VE
 - The owner's request would break a rule above (e.g. "edit migration 012")? Do not do it silently: explain, and offer the safe way (new migration).
 - Never "clean up" or reformat files you were not asked to change. Small, focused diffs only.
 - Nobody runs builds here: the build happens in GitHub Actions. If a build fails, the owner sends the `e:` / `error CS` / `error:` lines and you fix exactly those.
+
+## 10. Icons are LINE icons (owner rule, release 204)
+
+- Every icon the project shows, in any app, is a hand-drawn line (stroke) icon. No emoji, no symbol from a font (Segoe MDL2, Material font, SF symbol text), no ready-made glyph next to a label.
+- Windows: use `LineIcon` (`Views/LineIcon.cs`). A new icon = a new path in `LineIcon.Paths` (24 x 24 grid, stroke only). Do not add a TextBlock with an icon font.
+- Android / iPhone: draw the icon as a vector with stroke only (same shapes as Windows when there is one).
+- When the owner asks for ONE change, add only line icons for that change; do not rework other icons unless asked.

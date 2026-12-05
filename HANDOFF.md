@@ -1,3 +1,35 @@
+# HANDOFF - release 206: WINDOWS 0.9.102 ONLY = the quick-search pill shows on Home only, in the top end corner of the banner; the empty 50 px strip on top of every student page is removed (Views/Student/HomePage.xaml, StudentShell.xaml, SearchIsland.cs). NOT compiled or tested. OWNER TEST: see CHANGELOG release 206.
+
+# HANDOFF - release 205: WINDOWS 0.9.101 ONLY = five look changes from the preview: Courses = chapters column + lessons grid, small quick-search pill (Dynamic Island style, Ctrl+K, Views/Student/SearchIsland.cs), continue card in the Home banner, section-heading / corner scale, two soft shadows. NOT compiled or tested. OWNER TEST: see CHANGELOG release 205.
+
+# HANDOFF - release 204: WINDOWS 0.9.100 ONLY = every icon of the Windows app is a hand-drawn line icon (new Views/LineIcon.cs; Glyph = old MDL2 key or name; stroke = inherited Foreground). No Segoe MDL2 font left. NOT compiled or tested. OWNER TEST: look at every screen (student, teacher, admin, settings, video window, window buttons) in dark + light and Arabic + English; any icon that looks wrong = its path in LineIcon.Paths. OWNER RULE (also UPDATE_RULES rule 10): every new or changed icon in the project is a line icon, no emoji, no font symbol. Android / iPhone still use their own icons (not part of this release).
+
+# HANDOFF - release 203: WINDOWS 0.9.99 ONLY = Courses tab: four squares -> one row of four tabs (Courses / Videos / PDF / Announcements) with hand-drawn line icons (Views/Student/LineIcons.cs), the chosen list shows below (SubjectsKindPage embedded). NOT compiled or tested. OWNER TEST: tab switch, counts, open a chapter / PDF / video from inside a tab, back from a video, Arabic + English, dark + light. NEXT: chapters column + lesson grid + continue button only if the owner asks.
+
+# HANDOFF - release 202: WINDOWS 0.9.98 ONLY = preview items 8-11: empty-state cards with icon (Ui.Empty), scroll thumb accent on hover, chapter rings on student Home, Ctrl+B for the side bar. Android / iPhone stay as they are (owner choice). NOT compiled or tested. OWNER TEST: an empty list on each side (icons look right, no empty square = a wrong glyph), chapters with / without lessons, long chapter names, Ctrl+B with the Arabic keyboard, Ctrl+B in Settings (must do nothing). NEXT = owner picks from items 1-7 (teacher / admin home look, top bar + Ctrl+K, hover shadow, video cards, max width, auto-collapse, section headings).
+
+# HANDOFF - release 201: WINDOWS 0.9.97 ONLY = step 4 rest: student Home counters are icon cards, and the ring / progress bar / numbers animate from 0 on open (not replayed if rebuilt within 6 s). NOT compiled or tested. OWNER TEST: Home with 0 lessons / 0 books, with progress, narrow + wide window, Arabic + English, flat + gradient, Cairo line height inside the cards. NEXT = owner decides: same look on Android / iPhone, or step 7 (top bar with search).
+
+# HANDOFF - release 200: WINDOWS 0.9.96 ONLY = Cairo font (embedded, default text style) in place of Roboto, with LineSpacing 1.55 / Baseline set in Core/UiFonts.cs. NOT compiled or tested. OWNER TEST: Arabic + English text height, buttons, cards, Settings still on ONE screen at 1000 x 650, SemiBold / Bold weights look right (if every bold looks the same, the SemiBold file is not being picked). NEXT = counter cards (rest of step 4), then the same look on Android / iPhone.
+
+# HANDOFF - release 199: WINDOWS 0.9.95 ONLY = floating side bar (gap + rounded all round) that the round button at its top shrinks to tab icons and back; kept in Prefs.SideSmall. Applies to student, teacher and admin. NOT compiled or tested. OWNER TEST: open / close it on each side, Arabic + English, dark + light, flat + gradient, the teacher class gate (dark cover on the bar), tab slide effect, window at 1000 x 650. NEXT = counter cards (rest of step 4), Cairo font (owner sends the .ttf), then the same look on Android / iPhone.
+
+# HANDOFF - release 198: Windows 0.9.94 = flat / gradient switch under the themes. NOT compiled / not run; Settings one-screen rule not checked. NEXT: owner tests; then floating side bar.
+
+# HANDOFF - release 197: Windows 0.9.93 = student home in two columns. NOT compiled / not run. NEXT: owner tests; then floating side bar.
+
+# HANDOFF - release 196: Windows 0.9.92 = flat blue default look, flat themes, calm green theme, big home banner. NOT compiled / not run. No SQL / deploy. NEXT: owner tests; then two columns + floating side bar.
+
+# HANDOFF - release 195: Android 1.8.71 = font fix, separate Themes screen, one-colour themes (no blue bottom). Windows 0.9.91 = regenerated strings only. NOT compiled or tested on a device. No SQL / deploy. NEXT: owner tests; then the same three changes on iPhone.
+
+# HANDOFF - release 194: WINDOWS 0.9.90 ONLY = pop-up colours as gradients + clear glass (Ui.SheetBrushFor). NOT compiled. NEXT = error lines if any, then owner test.
+
+# HANDOFF - release 193: WINDOWS 0.9.89 ONLY = 12 more themes (48), 24 pop-up colours, pop-in / fade-out animation on every pop-up (Ui.GlassFrame). NOT compiled. NEXT = error lines if any, then owner test.
+
+# HANDOFF - release 192: WINDOWS 0.9.88 ONLY = glass pop-ups tinted by the theme, big OK button (Ui.OkButton), Settings > Pop-up colour (Prefs.SheetTint), Settings in 4 equal-height columns (SettingsPage.Fit). Android 1.8.70 / iPhone 1.9.58 unchanged (the same pop-up look is NEXT for them if wanted). NOT compiled. NEXT = send the next error lines if any, then test the Settings page at 1000 x 650.
+
+# HANDOFF - release 191: WINDOWS 0.9.87 ONLY = build fix in Core/Prefs.cs (Put took bool but Font passes a string, CS1503). Android 1.8.70 / iPhone 1.9.58 unchanged. NOT compiled. NEXT = send the next error lines if any, then test items 4, 5, 6.
+
 # HANDOFF - release 190: ANDROID 1.8.70 + IPHONE 1.9.58 = item 4 (blur + lock on the video cards, from LessonThumb.lockedNow; staff never locked). Items 4, 5, 6 of README_VIDEO_CARDS are now all written on Android + iPhone. NOT compiled. NEXT = owner test and build errors; after that delete README_VIDEO_CARDS.md.
 
 # HANDOFF - release 189: ANDROID 1.8.69 + IPHONE 1.9.57 = item 5 (video as a 16:9 picture card in a 2 / 3 column grid) for student Videos / Courses / Home latest / History, teacher Videos / chapter lessons / paid videos, admin Content; favourites keep strips (video = small picture). Windows 0.9.86 unchanged. NOT compiled. Lock badge still comes from the OLD values (iPhone treats paid server lessons as locked). NEXT = item 4: switch the cards to LessonThumb.lockedNow + blur (applyLock / .lessonLocked), staff never locked; then delete README_VIDEO_CARDS.md.
