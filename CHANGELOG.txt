@@ -1,3 +1,106 @@
+Release 212 (Windows 0.9.108; Android and iPhone unchanged) - 2026-12-05
+  - WINDOWS ONLY. The "after" look of Nexora_Windows_قبل_وبعد.html: tonal colours, a full class page, the side bar back for the teacher with the "all classes" button, and a top strip that belongs to the app.
+  - TONAL THEMES (new Core/Tonal.cs, Core/Accents.cs Overlay, Core/AppBackground.cs): the chosen theme colour no longer paints everything one tint. It gives a LADDER of shades of the same hue
+    (dark and light each have their own): Base (screen) < Surface (side bar, cards, top strip) < Raised (hover, fields, active chips), plus Hero (the theme colour made deep: banners),
+    HeroDeep (rings / tracks on a banner), AccentLight (numbers and small accents), tinted Text / Muted / Border. Grey themes (graphite, steel, slate) give a calm, nearly neutral ladder.
+    Overridden keys: bg1 bg2 bg3 cardGlass cardEdge field bd tx mut sheet sheet_glass bar backDisc backDiscHot backRing. New keys: surface raised hero heroDeep accentLight
+    (fallback values in Themes/Contrast.*.xaml so the gradient style never misses a key). Only the flat style (the default, Prefs.Flat) uses the ladder; the gradient style is as before.
+    Student Home banner = hero (HomePage.xaml.cs PaintBanner). Teacher numbers (Stat / StatText) use accentLight.
+  - CLASS PAGE (TeacherShell.HomeTab, the first screen of the teacher): now a FULL page, no dark scrim, no floating squares. A banner (hero: "choose the class", classes / students / active, a ring with the active share
+    and the student total in the middle) and under it THREE BIG CLASS CARDS that fill the rest of the window (FitGate keeps the page as tall as the window): number disc, class name, student count, active / not active, "Open class".
+    Hover = raised shade + accent edge. Tap = the card grows into the class (GlassTiles.Open) and the class opens. Settings > square shape (Prefs.TileCircles) = much rounder cards.
+    SetGate / the 0.58 scrim / the dark side bar / the dark title strip are gone (SetGate only remembers the state).
+  - TEACHER SIDE BAR IS BACK (release 209 had replaced it by a top row): the same floating GlassSidebar as the student and the admin, gap 14 on every side (was 8). Top to bottom: brand, CLASS BLOCK
+    (round disc with the class number + "Current class" + class name; on the class page a folder icon + "All classes"), the "ALL CLASSES" BUTTON (a tab-shaped button with a back chevron, shown only inside a class;
+    it leaves the class and shows the class page again; the old round back chevron on the class home is removed), the five tabs (Home / Students / Content / Exams / My account), the teacher card (photo or letter, name, role) and the cog.
+    Small bar: every block keeps its round disc / ring in place (same rules as the student bar). The class home is a banner like the student Home (class name, active / not active, ring) + the old six numbers + quick tiles.
+  - TOP STRIP (MainWindow.xaml / .cs): still ONE small pill in the top end corner, never full width, but now it is a Surface of the tonal ladder with the same edge as the side bar, and it has a slot:
+    MainWindow.SetTopTitle(title, sub) shows [dot] title (and a quieter second part) next to the window buttons. Teacher: the class and the tab ("1st Secondary | Content"), or "All classes" on the class page;
+    student and admin: the tab name. A screen without a title (splash, sign-in) shows the buttons only. The buttons follow the language flow now (X at the very corner in Arabic too; before the pill was forced left-to-right).
+  - Texts (Core/StringsExtra.cs, Arabic + English): cls_title, cls_sub, cls_stats, cls_current, cls_choose, cls_open. Existing: all_classes, welcome_teacher.
+  - Files: Core/Tonal.cs (new), Core/Accents.cs, Core/AppBackground.cs, Core/StringsExtra.cs, Themes/Contrast.Dark.xaml, Themes/Contrast.Light.xaml, MainWindow.xaml, MainWindow.xaml.cs,
+    Views/Teacher/TeacherShell.cs, Views/Student/StudentShell.xaml.cs, Views/Student/HomePage.xaml.cs, Views/Admin/AdminShell.cs, Views/GlassSidebar.cs, NexoraEdu.csproj (0.9.108), VERSION.
+  - NOT compiled or run here (no .NET SDK): GitHub Actions is the first compile, send any 'error CS' / XAML lines. Run here: XAML well-formed check and brace balance only.
+    OWNER TEST: (1) sign in as teacher: the class page fills the window, 3 big cards, no dark layer, side bar normal; tap a card = it grows and the class opens; (2) inside a class: the side bar shows the class number and name,
+    "All classes" button goes back to the class page; Students / Content / Exams stay on the class; (3) Ctrl+B small bar: the class disc, back ring, tab rings and the cog are on one centre line; (4) top strip: small pill with the title, never wide,
+    Arabic + English, maximized; (5) change the theme a few times (a bright one like lime or gold, a grey one like graphite, dark + light): screen, side bar, cards and banner are different shades of the same colour, text stays readable;
+    (6) student Home banner colour, student / admin top strip title. If the cards do not fill the height, or a bright theme makes the banner text hard to read, tell me which theme.
+    Not touched: Android, iPhone, server / SQL, student / admin page layouts, Settings page layout, the gradient style.
+
+Release 211 (Windows 0.9.107; Android and iPhone unchanged) - 2026-12-05
+  - WINDOWS ONLY. ROUND 2 of 2 of the owner's voice list (PROMPT_round2.md): content upload screens, PDF "+" button, blur behind pop-ups.
+  - ADD VIDEO / ADD LESSON sheet, new layout (TeacherShell.cs: SourceForm, PickTile, Sep, PriceSection, AddVideoSheet, AddLessonSheet):
+    1) BIG BOX at the very top, full sheet width, dashed line, a "+" exactly in the middle (line icon on a 24 grid, centred both ways) and "Choose a video" under it. Tapping the whole box opens the
+       video file picker (same Filter as before). After the pick the box shows a tick, the file name and "Tap to change".
+    2) COVER = a real square (120 x 120) with a "+" in the middle and "Cover picture"; tap opens the image picker, the picture then fills the square. The automatic frame of the video
+       (f.Cover / CoverManual) works as before and a picture the teacher chose is never replaced.
+    3) UPLOAD mode (default): no link field and no "video link" word at all. YouTube mode: only the link field shows (box and cover go away); one small link under the box switches between
+       "YouTube link" and "Upload video". Pasting a link still imports the title + thumbnail.
+    4) DIVIDERS (thin "bd" line) between: video | cover | title (and chapter) | free / paid.
+    5) FREE | PAID at the end, two equal halves side by side (new style HalfChip in Styles.xaml, UniformGrid Columns=2) instead of the chips.
+    6) PAID grows downwards: the price field opens under them (Height + Opacity, 260 ms, CubicEase, same idea as the login ExtraHost but vertical); Free folds it back. The "Add" button sits
+       under that area and is always visible, so a FREE item can still be added (it would have been stuck if the button only lived inside the paid area). Add still refuses paid + empty price (err_price).
+    7) EDIT LESSON (EditLessonSheet) got the same look: square cover, dividers, title / chapter, free / paid with the growing price field, Save. An uploaded video still changes only
+       title, chapter, price and cover (no link field, no link label); a YouTube lesson shows its link field.
+    Not touched: save logic, Store.Lessons(), Lesson.Thumb, ContentSync, UploadVideoWindow / upload pipeline, prices. PriceForm (old chips) is kept for the chapter price sheet only.
+  - PDF (TeacherShell.PdfKind, new PdfChoiceSheet): the two buttons are gone. ONE round "+" (48 x 48, same as Videos) at the end of the title line. It opens a small sheet with two big cards,
+    "Upload PDF book" and "Add file" (line icon + name); the pick opens the same Ui.DocSheet with the same kind ("book" / "file"). Ui.DocSheet itself is unchanged.
+  - BLUR (Ui.cs: BlurOn / BlurOff, called from GlassFrame, so Ui.Sheet, Ui.GlassSheet, Notice, Confirm and every pop-up that uses it): a BlurEffect (Radius 9, Performance bias) on
+    MainWindow.Instance.Root while ANY pop-up is open (a counter, so a pop-up inside a pop-up keeps it and the last close removes the effect). Animated 0 -> 9 in 200 ms on open and back in 180 ms on close,
+    next to the existing pop-in. If it is slow with the moving GlassAurora: lower BlurRadius or set BlurAnimated to false in Ui.cs (the blur then stays fixed). Toast / AlertToast were not touched.
+  - CLEAN-UP: SettingsPage.ProfileStrip and SettingsPage.Who deleted (nothing called them since 210).
+  - New Windows-only texts (Core/StringsExtra.cs, Arabic + English): video_box, cover_box, tap_change, add_pdf_tip. Android strings / strings.*.json / Colors.*.xaml untouched.
+  - NOT DONE: Settings was not measured on one 1000 x 650 screen (no way to run it here); the admin side photo still updates after the screen is re-opened (not instantly like the student).
+  - NOT compiled or run here (no .NET SDK): GitHub Actions is the first compile, send any 'error CS' / XAML lines. Run here: XAML well-formed check and brace / paren balance only.
+    OWNER TEST: uploaded-video sheet (big box, square cover, no "link" word, free / paid, price growing, Add), YouTube sheet (link shows), edit lesson (uploaded and YouTube),
+    PDF single "+" and the two choices, blur with every pop-up (light + dark, Arabic + English), pop-up inside a pop-up (blur stays until the last one closes).
+    No SQL, no deploy, no Android strings.
+
+Release 210 (Windows 0.9.106; Android and iPhone unchanged) - 2026-12-05
+  - WINDOWS ONLY. ROUND 1 of 2 of the owner's voice list (round 2 = content upload screens, PDF "+" button, blur on pop-ups: see PROMPT_round2.md).
+  - NO TITLE STRIP: WindowStyle=None (release 101 only hid the caption and left a 34 px empty strip). Pages, Settings and the full-window pages start at the top edge.
+    Minimize / maximize / close are ONE small glass pill in the top end corner (X at the very corner, flow-aware: right in English, left in Arabic).
+    Dragging and double-click maximize work on the thin top edge (WindowChrome CaptionHeight 12); the pill stays clickable. Student + admin pages got top padding 42 and the teacher top row
+    an end margin of 134 so nothing sits under the pill.
+  - SIDE BAR (student, admin): it runs the full height with the SAME gap on top as at the bottom (8 / 8; it was 42 / 8 because of the strip).
+    Small mode: the menu button, every tab icon and the cog are each in a round ring (44 px) on one centre line; the names fade first, the rings follow 140 ms later.
+    Done with the attached property GlassSidebar.IsSmall (inherits) + triggers in Themes/Styles.xaml (NavButton, SideButton; the file got xmlns:v). The cog is centred and shown whole when small.
+  - MY ACCOUNT (student, teacher, admin): new Views/AccountHeader.cs = social-media look in the middle of the page: title, big round photo with a camera badge (tap = change),
+    name with a pencil (type, tick or Enter = save, Esc = cancel), the email with a lock (can NOT be changed), class / role line, change / remove photo buttons.
+    Student: ProfilePage.xaml(.cs) uses it (one card is left with phone, class and the edit-data button). Teacher: ProfileTab (new Store.SetTeacherName, key t_name unchanged).
+    Admin: photo only (his name comes from his email, no pencil).
+  - SETTINGS: the profile card (photo / name) is gone from Settings; the Themes row now takes the full top width. (ProfileStrip / Who in SettingsPage.cs are not called any more, to be deleted later.)
+  - Files: MainWindow.xaml, Views/AccountHeader.cs (new), Views/GlassSidebar.cs, Themes/Styles.xaml, Views/Student/ProfilePage.xaml(.cs), Views/Student/StudentShell.xaml(.cs),
+    Views/Teacher/TeacherShell.cs, Views/Admin/AdminShell.cs, Views/SettingsPage.cs, Core/Store.cs, Core/StringsExtra.cs (acc_email_locked), NexoraEdu.csproj (0.9.106), VERSION.
+  - NOT compiled or run here (no .NET SDK): GitHub Actions is the first compile, send any 'error CS' / XAML lines. Run here: XAML well-formed check and brace balance only.
+    OWNER TEST: no strip + pill in both languages and maximized (taskbar not covered), drag by the top edge, side bar gap top = bottom, small mode rings (click the menu button, Ctrl+B),
+    Home pill (quick search) not under the window buttons, My account as student / teacher / admin (photo, name, locked email), Settings still on one screen, admin side photo after a change (updates after a re-open).
+    No SQL, no deploy, no Android strings.
+
+Release 209 (Windows 0.9.105; Android and iPhone unchanged) - 2026-12-05
+  - WINDOWS ONLY. Owner's list (activation of students is NOT in this release, it is next):
+  - TEACHER: no side bar any more. The five tabs (Home / Students / Content / Exams / Profile) are one slim glass row of icons at the top of the page, the cog at its end
+    (a teacher with no side bar still needs a way to reach his tabs and Settings; if you want even this row gone, tell me how the teacher should move between tabs).
+  - STUDENT + ADMIN side bar, small mode: nothing moves any more. The logo tile (admin got one, it only had a text that collapsed and pulled the tabs up), the tab icons,
+    the profile photo (or letter) and the cog are on ONE centre line and keep their place; only the names / texts disappear. The user card loses its frame when small
+    and its photo stays as the icon (admin shows the profile photo too now). Small width 76, gap round the bar 8 (was 12).
+  - SETTINGS: new layout. Top row = the profile card (photo + camera badge, name, role / class, change-photo and remove buttons always visible) + ONE slim "Themes" row
+    that shows the theme in use and the pop-up colour. Under it 3-4 columns: language, appearance, text style | tile animation, square shape (teacher), tab transition | sounds | activation.
+  - THEMES SCREEN (new, Views/ThemesPage.cs, full window, Esc / back closes): two choices side by side. "Themes" = every theme as a big colour card (name inside, ticked when chosen,
+    flat / gradient switch, keeps its scroll place after a pick). "Pop-ups" = every pop-up colour (follow theme, clear glass, 30 colours), a live sample pop-up that takes the colour at once,
+    and a button that opens a REAL pop-up with it. Ui.OpenThemes now opens this page.
+  - ICONS: new home (house with a door) and new settings cog (E80F / E713, so every place that used them changes); new named icons bookopen (Courses tab), clipcheck (Exams tab),
+    palette, window. LineIcon no longer closes the app if a path does not parse (it draws nothing).
+  - COLOURS (Windows only, Contrast.Dark / Contrast.Light, Accents.Overlay, AppBackground): calmer dark palette (cooler base, softer borders, text contrast kept), cleaner light palette.
+    Colors.Dark / Colors.Light (generated from Android) are NOT touched.
+  - TAB TRANSITIONS + SPACE: one page transition for the three sides (Views/PageFx.cs: fade + 10 px rise, never left half see-through after a quick double click). Page padding 28/24 -> 18/14,
+    Settings width up to 1500. The coloured tab bar effects (NavFx, 7 choices in Settings) are unchanged.
+  - Files: Views/ThemesPage.cs (new), Views/PageFx.cs (new), Views/SettingsPage.cs, Views/GlassSidebar.cs, Views/GearButton.cs, Views/LineIcon.cs, Views/Teacher/TeacherShell.cs,
+    Views/Admin/AdminShell.cs, Views/Student/StudentShell.xaml(.cs), Views/Student/Ui.cs, Themes/Styles.xaml (TopTab), Themes/Contrast.Dark.xaml, Themes/Contrast.Light.xaml,
+    Core/Accents.cs, Core/AppBackground.cs, Core/StringsExtra.cs (popups_tab, popup_*), NexoraEdu.csproj (0.9.105), VERSION.
+  - NOT compiled or run here (no .NET SDK): GitHub Actions is the first compile, send any 'error CS' lines. Not seen on screen: the Settings one-screen rule (SETTINGS_READ_FIRST.md) was
+    planned for 1000 x 650 but NOT measured, the small side bar centre line, the cog / house drawings, the new colours. No SQL, no deploy.
+
 Release 208 (Windows 0.9.104 ONLY; Android 1.8.71 and iPhone 1.9.58 unchanged; no SQL, no deploy, no new strings) - 2026-12-05
   - NEW SCROLL BAR (owner request: nice looking, NO visible lane, nice animation).
   - NO LANE: the bar floats OVER the page (new ScrollViewer style OverlayScroll in Themes/Styles.xaml), so no column is reserved for it and no empty strip shows beside the content. It sits at the outer edge (right in English, left in Arabic).
