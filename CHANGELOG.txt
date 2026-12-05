@@ -1,3 +1,19 @@
+Release 208 (Windows 0.9.104 ONLY; Android 1.8.71 and iPhone 1.9.58 unchanged; no SQL, no deploy, no new strings) - 2026-12-05
+  - NEW SCROLL BAR (owner request: nice looking, NO visible lane, nice animation).
+  - NO LANE: the bar floats OVER the page (new ScrollViewer style OverlayScroll in Themes/Styles.xaml), so no column is reserved for it and no empty strip shows beside the content. It sits at the outer edge (right in English, left in Arabic).
+  - HIDDEN WHEN IDLE: invisible until the mouse is over the scroll area (fades in 0.18 s), fades out 0.45 s after a 0.9 s wait when the mouse leaves.
+  - THUMB: a thin round pill (4 px). When the mouse reaches it, it grows to 8 px with an ease-out (0.16 s) and fades to the accent colour; it shrinks back slowly (0.28 s). Dragging keeps it wide and accent. Minimum length 40. Horizontal bar does the same (height 4 -> 8, without the animation).
+  - WHERE: OverlayScroll is used by the student page area (StudentShell.xaml), teacher and admin page areas, Settings, the glass sheets (Ui.cs), the exam answer list and the quick-search results. Every other scroll area keeps the default layout but gets the same thin auto-hiding bar (implicit ScrollBar style).
+  - Files: Themes/Styles.xaml, Views/Student/StudentShell.xaml, Views/Teacher/TeacherShell.cs, Views/Teacher/TeacherShell.Exams.cs, Views/Admin/AdminShell.cs, Views/SettingsPage.cs, Views/Student/Ui.cs, Views/Student/SearchIsland.cs, NexoraEdu.csproj (0.9.104), VERSION.
+  - Run here: XAML well-formed check and the colours check only. NOT compiled or run (no .NET / Windows). OWNER TEST: wheel-scroll a long page (bar appears, then fades), move to the bar (it widens + accent), drag it, Arabic (bar on the left edge) and English, Settings, a sheet, the search results; keyboard-only scrolling shows no bar (it appears only with the mouse).
+
+Release 207 (Windows 0.9.103 ONLY; Android 1.8.71 and iPhone 1.9.58 unchanged; no SQL, no deploy, no new strings) - 2026-12-05
+  - FIX: the GitHub Actions step "Strings and colors must match the Android app" (python tools/gen_resources.py ../android/app/src/main/res --check) failed with exit code 1: OUT OF DATE Themes/Colors.Light.xaml and Themes/Colors.Dark.xaml.
+  - CAUSE: both files had been hand-edited, the brush "mut" differed from Android (Light #475776, Dark #AFC0E0; Android has #5A6B8C and #93A3C7). These two files are generated and must not be edited by hand.
+  - FIX DONE: both files regenerated with the script (the --check now passes, run here). Nothing changes on screen: Themes/Contrast.Light.xaml and Contrast.Dark.xaml (release 159) already override "mut" after these files (#4A5A7C light, #B7C4E4 dark), so the hand-edited value was never the one shown.
+  - Files: Themes/Colors.Light.xaml, Themes/Colors.Dark.xaml, NexoraEdu.csproj (0.9.103), VERSION.
+  - Run here: only the --check of gen_resources.py. NOT compiled (no .NET). If you want a stronger "mut" colour, change it in Contrast.*.xaml, never in Colors.*.xaml.
+
 Release 206 (Windows 0.9.102 ONLY; Android 1.8.71 and iPhone 1.9.58 unchanged; no SQL, no deploy, no new strings) - 2026-12-05
   - QUICK-SEARCH PILL MOVED (owner request): it shows on the HOME tab only (no other tab, no sub-screen, no Settings) and sits in the top END corner of the Home banner (left in Arabic, right in English, away from the side bar) instead of the top centre.
   - The 50 px strip that was reserved on top of every student page (release 205) is GONE, so no tab has an empty band any more. The page area is one ScrollViewer again; top padding 6 -> 24 so the pages start where they should.
