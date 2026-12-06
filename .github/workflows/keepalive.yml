@@ -1,7 +1,7 @@
 name: keepalive
 on:
   schedule:
-    - cron: "0 9 * * *"   # every day, 09:00 UTC: keeps the free Supabase project active
+    - cron: "0 9 * * *"   # every day, 09:00 UTC: keeps the free Supabase project (accounts, data) and the free Appwrite project (PDF files) active
   workflow_dispatch: {}
 jobs:
   ping:
@@ -11,3 +11,23 @@ jobs:
           curl -fsS -X POST "https://xgwfxzbutkkauxilcpzf.supabase.co/rest/v1/rpc/keepalive" \
             -H "apikey: sb_publishable_WTL6TvHBsZblJoqt8Xjbjg_vNZVLD5f" \
             -H "Content-Type: application/json" -d '{}'
+
+  # release 219: the PDF files live on a free Appwrite project, which is paused after a week without use. Two real, signed calls a day (read the bucket, list one file)
+  # count as use. The key is the SAME one as the Edge Function secret APPWRITE_API_KEY, saved as a GitHub secret with the same name:
+  # repo -> Settings -> Secrets and variables -> Actions -> New repository secret -> APPWRITE_API_KEY. It is never written in this file.
+  ping-appwrite:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          KEY: ${{ secrets.APPWRITE_API_KEY }}
+        run: |
+          if [ -z "$KEY" ]; then
+            echo "::warning::APPWRITE_API_KEY is not saved as a GitHub secret yet, so the PDF storage is NOT being kept active (see server/supabase/APPWRITE_SETUP.md, part 7)."
+            exit 0
+          fi
+          EP="https://fra.cloud.appwrite.io/v1"
+          PRJ="6b096c9600062f871703"
+          BKT="6b09728d000a11799c40"
+          curl -fsS "$EP/storage/buckets/$BKT" -H "X-Appwrite-Project: $PRJ" -H "X-Appwrite-Key: $KEY" -o /dev/null -w "bucket: HTTP %{http_code}\n"
+          curl -fsS -G "$EP/storage/buckets/$BKT/files" --data-urlencode 'queries[0]={"method":"limit","values":[1]}' \
+            -H "X-Appwrite-Project: $PRJ" -H "X-Appwrite-Key: $KEY" -o /dev/null -w "files: HTTP %{http_code}\n"
