@@ -1,3 +1,12 @@
+Release 230 (Windows 0.9.128; Android and iPhone unchanged) - 2026-12-06
+  - WINDOWS ONLY. Owner request (teacher side, from 3 photos):
+  - QUICK ACCESS tiles (Home inside a class, TeacherShell.Tile): now the look of the class pick tiles (field glass, soft edge, accent ring on hover, accent disc with a white icon), same size / 3 per row as before.
+  - NO CLASS CHOSEN (students / content / exams tabs, TeacherShell.PickClass): the SAME big class cards as the Home gate (ClassTile, new optional parameter onOpen) filling the page under the title; tap opens the same tab on that class.
+  - EDIT STUDENT pop-up (EditStudentSheet): the class box is a themed drop-down (new style FieldCombo in Themes/Styles.xaml, same look as the name / phone boxes) with its own "Class" label; pick from the list only (the student's current class is added if it is not in the list).
+  - Files: Views/Teacher/TeacherShell.cs, Themes/Styles.xaml, NexoraEdu.csproj (0.9.128), VERSION.
+  - NOT compiled or run here (no .NET SDK); brace balance + XAML well-formedness checked. OWNER TEST: Home in a class (quick tiles), Students / Content / Exams with no class (big cards, tap opens), edit a student (drop-down looks like the other boxes, list opens, save keeps the class).
+    NEXT = fix any error CS. Not done: Android / iPhone (not asked).
+
 Release 229 (Windows 0.9.127; Android and iPhone unchanged) - 2026-12-06
   - WINDOWS ONLY. Owner list (teacher side):
   - STUDENTS: cards no longer lift / grow / animate a shadow on hover (Ui.Spring = accent edge on hover + one soft fade-in, nothing leaves its bounds; it also lifted rows, video cards and PDF rows before, all of them are calm now).

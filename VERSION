@@ -1,5 +1,5 @@
 package=NexoraEdu-All
-release=229
-windows=0.9.127
+release=230
+windows=0.9.128
 android=1.8.71
 ios=1.9.58
