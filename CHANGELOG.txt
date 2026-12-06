@@ -1,3 +1,87 @@
+Release 217 (Windows 0.9.113; Android and iPhone unchanged) - 2026-12-06
+  - WINDOWS ONLY. Teacher side, from the owner's photos.
+  - THE ROUND "+" (videos, PDF): it was a PrimaryButton with 16 px padding on each side of a 48 px button, so the 22 px icon was squeezed and cut. New style FabButton (Themes/Styles.xaml) = a full circle, no padding, icon exactly in the middle; helper Ui.RoundPlus.
+  - COURSES: the two wide bars "add chapter" / "add lesson" stuck to the empty card are now two small pills "+ chapter" and "+ lesson" at the end of the title line (Ui.AddPill).
+  - ANNOUNCEMENTS: the wide "add announcement" bar is now the same round "+" at the end of the title line (tooltip = the old text).
+  - STUDENTS FILTER (all / activated / not activated): ONE rounded bar with the three choices inside it and a coloured thumb that SLIDES to the chosen one (about 280 ms, ease out, like the HTML preview) = Ui.Segmented. It flips in Arabic.
+  - Files: Themes/Styles.xaml (FabButton), Views/Student/Ui.cs (RoundPlus, AddPill, Segmented), Views/Teacher/TeacherShell.cs (the four screens), NexoraEdu.csproj (0.9.113), VERSION.
+  - NOT compiled or run here (no .NET SDK): GitHub Actions is the first compile, send any 'error CS' / XAML lines. XAML well-formed and brace balance checked.
+    OWNER TEST: the "+" is a circle with the icon centred (videos, PDF, announcements); Courses shows two pills in the title line; Students filter slides, the list re-filters, Arabic + English, dark + light.
+
+Release 216 (Windows 0.9.112; Android and iPhone unchanged) - 2026-12-06
+  - WINDOWS ONLY. Settings > Transitions > Side bar: 8 MORE SHAPES (13 in all), shown as two groups: "Basic shapes" (floating = the ORIGINAL look and still the default, tight, sharp corners, capsule, docked) and "More shapes".
+  - EVERY SHAPE HAS TWO STATES, open and closed (round button / Ctrl+B). The preview of each shape now plays closed -> open -> closed so both are seen.
+  - THE 8 NEW SHAPES: outline only (no fill, a coloured line), glowing glass (see-through, coloured glowing edge), island in the middle (shorter than the window, the air above / under grows with the window and never goes below 14 px),
+    tab on the edge (glued to the window edge, round only on the inner side), separate buttons, coloured edge line (full height, a 4 px accent line on the inner side), half-circle bend (glued to the edge, big half-circle on the inner side),
+    dock (glass; the tab under the pointer grows).
+  - SEPARATE BUTTONS: OPEN = no frame, every tab is its own card with air between them. CLOSED = the cards fade out, the gaps close and the frame fades in, so they GATHER INTO ONE STRAIGHT BAR; the same movement as the width (GlassSidebar.Merge).
+    In the closed bar the pointer brings a tab's ring back on hover. The preview shows the same gathering.
+  - Original look kept: "floating" is unchanged (gap 14, corner 28) and is the default, so any other shape can be dropped by picking it again. Nothing else changed; defaults = what the app did before.
+  - Files: Views/TransitionFx.cs (ShapeSpec = margin / corners / edge / look; 13 shapes), Views/GlassSidebar.cs (look per shape, Merge, Grow, island fit), Views/TransitionsPage.cs (two groups, MiniWindow with both states),
+    Core/StringsExtra.cs (names, Arabic + English), NexoraEdu.csproj (0.9.112), VERSION.
+  - NOT compiled or run here (no .NET SDK): GitHub Actions is the first compile, send any 'error CS' lines. Brace balance only.
+    OWNER TEST: for each of the 13 shapes close and open the bar on the student, teacher and admin sides, Arabic + English, dark + light: nothing cut at the corners (bulge, tab, capsule), the island keeps every tab at the minimum window (1000 x 650),
+    separate buttons gather into one bar and spread again, the dock tab grows on hover, the shape shows after the page is closed.
+
+Release 215 (Windows 0.9.111; Android and iPhone unchanged) - 2026-12-06
+  - WINDOWS ONLY. Settings > Transitions gets a 4th tab, "Side bar" (owner request): how the side bar expands / shrinks, and a place of its own for several side bar SHAPES.
+  - MOVEMENT (5 cards, each with a small looping preview of a mini bar going small and big): gentle slide (default = the release 199 movement, 260 ms), small spring (slight overshoot), smooth and slow, quick, no motion.
+    Read by GlassSidebar.Apply (round button / Ctrl+B) through TransitionFx.SideMotion, so the preview and the real bar use the same Spec.
+  - SHAPE (5 cards, each a mini window drawn with that shape): floating (default = as before: gap 14, corner 28), tight (gap 6, corner 20), sharp corners (gap 14, corner 8), capsule (gap 14, corner 38), docked to the edge (no gap, no corner, a line on the inner side only).
+    The same for the student, teacher and admin bars (it flips to the right side in Arabic as before). Read when the bar is built, so it shows after the page is closed (the Settings page reloads the shell once).
+  - "Try it on the bar": closes the page, then the real side bar goes small and comes back with the chosen movement.
+  - The Settings bar summary now ends with the chosen shape. New line icon "sidebar" (LineIcon). New texts (Arabic + English) in Core/StringsExtra.cs.
+  - Files: Views/TransitionFx.cs (SideMotion / SideShape specs, LoopSide), Views/TransitionsPage.cs (4 tabs, groups of cards, MiniWindow), Views/GlassSidebar.cs (shape + movement + Demo), Core/Prefs.cs (SideMotion tr_side, SideShape sb_shape),
+    Views/LineIcon.cs, Core/StringsExtra.cs, NexoraEdu.csproj (0.9.111), VERSION.
+  - NOT compiled or run here (no .NET SDK): GitHub Actions is the first compile, send any 'error CS' lines. Only brace / bracket balance was checked.
+    OWNER TEST: (1) Settings > Transitions: 4 tabs fit side by side; (2) Side bar tab: movement cards loop, shape cards show the shapes; (3) pick a movement, press Ctrl+B / the round button: it moves that way (spring = a tiny overshoot);
+    (4) pick a shape, close the page: all three roles show it, small mode rings still centred (check capsule and docked), Arabic = bar on the right; (5) "Try it on the bar".
+    Not touched: Android, iPhone, server / SQL.
+
+Release 214 (Windows 0.9.110; Android and iPhone unchanged) - 2026-12-06
+  - WINDOWS ONLY. ROUND 2 of the owner's list, the TRANSITIONS part: a new long bar in Settings, just above "Log out", that opens a "Transitions" page. (The teacher's photo on the video server, also listed for round 2, is NOT in this release.)
+  - THE BAR (Views/SettingsPage.cs TransitionsRow): one slim long row under the columns and above the Log out button: a round badge with a line icon, "Transitions", the three choices in use, a chevron. It is slimmer than the Themes row on top so the columns keep their room.
+  - THE PAGE (new Views/TransitionsPage.cs, same shape as the Themes page): back button, three tabs side by side (Pages / Pop-ups / Opening tiles), one card per choice. Every card has a small stage (200 x 92) where the movement plays again and again
+    (appear, stay, leave, pause, about 2.6 s) so you SEE it before choosing; a tap picks it, it is saved at once (ring + tick on the chosen card, nothing rebuilt, the other previews keep playing). A "Try it now" button plays the REAL movement:
+    pages = the page area moves, pop-ups = a real pop-up opens, opening = the real glass opens from the button. Esc / back closes; the Settings bar then shows the new names.
+  - THE THREE THINGS WITH A CHOICE (new Views/TransitionFx.cs; each choice = one Spec, read by BOTH the preview and the real animation, so they cannot differ):
+    1. PAGES (how a page appears when a tab changes; the student, teacher and admin side bars and the Themes tabs): rise (default = the release 209 movement), fade, slide in (from the side the text goes to, so it flips in Arabic), soft zoom, pop (small spring), drop in (from above), no motion.
+    2. POP-UPS (how every pop-up opens; the fade-out when it closes stays): spring (default = the release 193 movement), rise up, zoom, fade, drop in, no motion (closes at once too).
+    3. OPENING TILES (the glass that covers the window when a square, a class card or the gear opens its screen): grow from the tile (default = as before), slide up, fade, instant.
+    The defaults are exactly what the app did before, so nothing changes until the owner picks something.
+  - Files: Views/TransitionFx.cs (new), Views/TransitionsPage.cs (new), Views/PageFx.cs (In() now forwards to TransitionFx.PageIn), Views/Student/Ui.cs (GlassFrame reads the pop-up choice), Views/GlassTile.cs (GlassTiles.Open reads the opening choice),
+    Views/SettingsPage.cs (the bar + one more row), Core/Prefs.cs (PageTransition, PopupTransition, OpenTransition: stored as tr_page / tr_popup / tr_open in nexora_settings.json), Views/LineIcon.cs (new line icons: swap, layers, expand),
+    Core/StringsExtra.cs (Windows-only texts, Arabic + English), NexoraEdu.csproj (0.9.110), VERSION.
+  - The three files the owner sent with the request (DepthCard, AmbientFx, SmoothScroll) are release 213 files that are already in the package: they are NOT used by this page (the page needs no card depth or background lights). SmoothScroll already applies to every scroll area, so the new page's list scrolls with the wheel without any change.
+  - Left alone on purpose: Settings > Tab transition (the coloured bar of the side bar tabs, release 165) and Settings > Tile animation (simple / classic) stay where they were; Android, iPhone, server / SQL, the generated strings, class page, side bars.
+  - Icons: every icon added is a line (stroke) icon drawn on the 24 x 24 grid (LineIcon paths); no emoji, no font glyph.
+  - NOT compiled or run here (no .NET SDK): GitHub Actions is the first compile, send any 'error CS' / XAML lines. Run here: brace / bracket balance of every changed file only.
+    OWNER TEST: (1) Settings: the long "Transitions" bar is just above Log out, and ALL other settings are still visible at the minimum window (1000 x 650) in the three roles, dark + light, Arabic + English (the bar costs about 50 px of height; if a column now needs scrolling, say so);
+    (2) tap the bar: the page opens, each tab shows cards with small looping previews; the chosen card has a ring + tick; (3) pick another page movement, change a tab in the side bar: it moves that way; (4) pick a pop-up movement, open any pop-up: same; "none" opens and closes at once; (5) pick an opening movement, tap a class card / a Home square / the gear;
+    (6) "Try it now" on each of the three tabs; (7) Arabic: "slide in" comes from the left. If the page is heavy on a slow laptop: the previews stop by themselves when a card leaves the screen; tell me and I will make them play only under the pointer.
+    Not touched: Android, iPhone, server / SQL, Android strings.
+
+Release 213 (Windows 0.9.109; Android and iPhone unchanged) - 2026-12-06
+  - WINDOWS ONLY. ROUND 1 of 2 of the owner's list (round 2 = more tab transitions in Settings + the teacher's photo on the video server, shown to students).
+  - CLASS PAGE WITH DEPTH (Views/Teacher/TeacherShell.cs ClassTile / ClassDecor, new Views/DepthCard.cs, new Views/AmbientFx.cs): the three class cards are DepthCards: a soft layered shadow (no blur effect),
+    pointer on = the card springs up (BackEase like the website), grows 2.5 %, the shadow spreads, a light comes on inside and the card keeps floating slowly while the pointer stays; the shapes behind the text
+    (big faint class number, ring, slow dashed circle, dots, star) slide against the text with the pointer = depth; press = small spring squeeze; the cards rise in one after the other on open.
+    Behind the whole page: the website's background (three drifting lights, two slow dashed shapes, 12 small shapes that rise and fade), cached bitmaps, runs only while the window is in front.
+  - TOP CORNER PILL: the pages no longer stop at a hidden wall under the pill. The 42 px clearance is now a MARGIN of the page (student PageHost, teacher / admin _host), not the padding of the scroll area,
+    so content scrolls UNDER the transparent top; only the capsule (class title + minimise / maximise / close) is a solid surface.
+  - NO SCROLL BARS DRAWN anywhere (Themes/Styles.xaml ScrollVert / ScrollHorz = zero size). New Core/SmoothScroll.cs (hooked in App.OnStartup): smooth mouse wheel / touch pad on every scroll area,
+    arrow Up / Down, Page Up / Down, Home / End scroll the area under the mouse (or the main page area); left alone while a text box / combo / slider has the focus. This also makes the Themes page move with wheel and arrows.
+    OverlayScroll got Background=Transparent (the wheel works over the gaps between cards too).
+  - SMALL SIDE BAR (Views/GlassSidebar.cs Cards): the class disc and the teacher photo were cut in half because they kept their 10 px text gap (40 + 10 > the 40 px of room). Small = the gap goes, the disc is centred,
+    the card clips its content; big = the old gap comes back. Nothing that is hidden shows anywhere else.
+  - Files: Views/DepthCard.cs (new), Views/AmbientFx.cs (new), Core/SmoothScroll.cs (new), Views/Teacher/TeacherShell.cs, Views/Admin/AdminShell.cs, Views/Student/StudentShell.xaml, Views/GlassSidebar.cs,
+    Themes/Styles.xaml, App.xaml.cs, NexoraEdu.csproj (0.9.109), VERSION.
+  - NOT compiled or run here (no .NET SDK): GitHub Actions is the first compile, send any 'error CS' / XAML lines. Run here: XAML well-formed check and brace balance only.
+    OWNER TEST: (1) teacher class page: background lights / shapes move, cards have a shadow, hover = card rises + floats, shapes inside slide, press squeezes, tap opens the class; dark + light, a bright theme, Settings > square shape (round cards);
+    (2) inside a class scroll down: content passes UNDER the top, nothing is cut at a line, only the pill is solid; (3) no scroll bar anywhere, wheel + arrows work (Settings, Themes, lists); (4) Ctrl+B small bar: class disc and teacher photo are whole circles on the centre line.
+    If the gate is slow on this laptop: remove the AmbientFx lines in TeacherShell.HomeTab first (the cards alone are light).
+    Not touched: Android, iPhone, server / SQL, strings.
+
 Release 212 (Windows 0.9.108; Android and iPhone unchanged) - 2026-12-05
   - WINDOWS ONLY. The "after" look of Nexora_Windows_قبل_وبعد.html: tonal colours, a full class page, the side bar back for the teacher with the "all classes" button, and a top strip that belongs to the app.
   - TONAL THEMES (new Core/Tonal.cs, Core/Accents.cs Overlay, Core/AppBackground.cs): the chosen theme colour no longer paints everything one tint. It gives a LADDER of shades of the same hue
