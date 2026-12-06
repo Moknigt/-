@@ -1,3 +1,22 @@
+Release 229 (Windows 0.9.127; Android and iPhone unchanged) - 2026-12-06
+  - WINDOWS ONLY. Owner list (teacher side):
+  - STUDENTS: cards no longer lift / grow / animate a shadow on hover (Ui.Spring = accent edge on hover + one soft fade-in, nothing leaves its bounds; it also lifted rows, video cards and PDF rows before, all of them are calm now).
+    The all / activated / not activated bar (Ui.Segmented) is redone: the thumb slides straight to the tapped cell (260 ms, no overshoot, no squeeze), the bar clips its content, tapping the chosen cell does nothing.
+    Search by name: new Core/TextMatch.cs (ignores Arabic diacritics, joins alef / ya / ta marbuta forms, Arabic digits, case; every typed word must be in the name or the e-mail, any order).
+  - NO CLASS CHOSEN (students / content / exams tabs): the class pick is now three equal tiles (number disc, class name, student count) instead of three long rows (TeacherShell.PickClass).
+  - EXAMS place: the three top choices (exams / question bank / homework) are three big tabs with an icon, the chosen one filled with the accent; the add buttons are the new accent pill (KindKit.Pill).
+  - VIDEOS: the round "+" (Ui.RoundPlus, also PDF / announcements) stands lower, level with the title. The video player (VideoWindow) has a new face: header with an accent disc + title + resume chip,
+    the video in a framed stage, the seek bar and buttons in ONE floating capsule, the settings panel is a rounded card. Full screen still removes the frame / header.
+  - SETTINGS: the cog icon is the classic gear again (LineIcon E713; the sliders drawing of 228 is gone). The Settings page is light: no moving background (GlassAurora / AmbientFx removed from it), no drop shadow on its cards, one 160 ms fade instead of the staggered rise.
+  - SIDE BAR: six new shapes with their OWN colours and looks, in a new group "Own-colour bars" in Settings > Transitions > Side bar: sunset (orange to magenta, pebble corners), aurora (green to violet),
+    neon (dark with a cyan / pink glowing line), candy (pink to lilac with a thick white line, big air round it), gold (dark with a gold gradient line), split (two sharp colour halves, glued to the edge).
+    Inside a coloured bar the texts are white and the chosen tab is a soft white pill (the bar overrides tx / mut / p1 / p2 for its own children only). New strings (ar + en): tr_side_shape_colour, fxs_sunset / aurora / neon / candy / gold / split.
+  - Files: Views/Student/Ui.cs, Views/Student/VideoWindow.cs, Views/Teacher/TeacherShell.cs, Views/Teacher/TeacherShell.Exams.cs, Views/SettingsPage.cs, Views/LineIcon.cs, Views/TransitionFx.cs, Views/GlassSidebar.cs,
+    Views/TransitionsPage.cs, Core/StringsExtra.cs, Core/TextMatch.cs (new), NexoraEdu.csproj (0.9.127), VERSION.
+  - NOT compiled or run here (no .NET SDK); brace balance checked. OWNER TEST: Students tab (hover = no lift, switch slides, Arabic search with hamza / ta marbuta), Content / Exams / Students with no class chosen (3 tiles), Exams tabs,
+    Videos "+" position, open a video (new player, full screen with F11), Settings opens fast and the gear looks like a gear, Settings > Transitions > Side bar > pick each new colour bar (dark + light theme, open + small bar with Ctrl+B).
+    NEXT = fix any error CS. Not done: Android / iPhone (not asked).
+
 Release 228 (Windows 0.9.126; Android and iPhone unchanged) - 2026-12-06
   - WINDOWS ONLY. Owner request: new icons drawn from scratch (white lines only) + the INSIDE of the five content places rebuilt (videos, courses, PDF, announcements, manage classes). The five buttons (ContentGate) are untouched, as decided in 227.
   - ICONS: every path in Views/LineIcon.cs is redrawn (59 original drawings, same keys, so no call site changed) + new keys: tag, eye, send, zoomin, zoomout, fit, pen, bell. In the five places each icon is WHITE lines on a round accent disc
