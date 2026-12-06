@@ -1,3 +1,137 @@
+Release 228 (Windows 0.9.126; Android and iPhone unchanged) - 2026-12-06
+  - WINDOWS ONLY. Owner request: new icons drawn from scratch (white lines only) + the INSIDE of the five content places rebuilt (videos, courses, PDF, announcements, manage classes). The five buttons (ContentGate) are untouched, as decided in 227.
+  - ICONS: every path in Views/LineIcon.cs is redrawn (59 original drawings, same keys, so no call site changed) + new keys: tag, eye, send, zoomin, zoomout, fit, pen, bell. In the five places each icon is WHITE lines on a round accent disc
+    (KindKit.Disc); edit / move / preview buttons are accent discs with white icons, delete is a red disc with a white bin (KindKit.Icon, KindKit.Trash). Glyphs: video = screen + play, courses = book + play, PDF book = open book, PDF file = page, announcement = megaphone, classes = cap.
+  - PDF INSIDE (Views/Student/PdfReaderPage.cs rewritten, same engine): reading progress line, paper floating on a calm stage, floating capsule at the bottom (round previous / next with white chevrons, page chip, zoom out / fit / zoom in),
+    keyboard (arrows, PageUp / PageDown, Home / End, + / -) and Ctrl + wheel zoom. Page rendered at 1500 px for sharper text. Previous / next dim at the first / last page.
+  - COURSES INSIDE: teacher = one block per chapter (KindKit.Chapter: disc, title, free / paid badge, round price / rename / up / down / delete buttons and its lessons in the same frame); student = chapter cards with a disc, resume button with a play icon.
+  - VIDEOS INSIDE: picture cards get a round accent play / lock badge with a white icon (LessonThumb); teacher video cards use the round icon buttons; the player's play button is a round accent button (KindKit.Round).
+  - ANNOUNCEMENTS: writing / editing is a full PAGE, not a pop-up (KindKit.Composer): big title + text boxes with counters, live preview of the student's card, Publish / Cancel pills, Enter in the title goes to the text, Ctrl+Enter publishes. Student card (KindKit.Note) has a megaphone disc.
+  - MANAGE CLASSES: class cards in two columns (KindKit.ClassCard) with round edit / delete buttons.
+  - Empty states (Ui.Empty) use the same disc. New strings (StringsExtra, ar + en): ann_preview, ann_preview_empty, ann_publish, pdf_zoom_in, pdf_zoom_out, pdf_fit.
+  - Files: Views/LineIcon.cs, Views/Student/KindKit.cs, PdfReaderPage.cs, LessonThumb.cs, VideoWindow.cs, CoursesPage.xaml.cs, Ui.cs, Views/Teacher/TeacherShell.cs, Core/StringsExtra.cs, NexoraEdu.csproj, VERSION.
+  - NOT compiled or run here (no .NET SDK). OWNER TEST: open each of the five places as teacher and the four as student; add / edit an announcement (page opens, preview follows typing, Publish returns to the list); open a PDF (arrows, zoom, last page); chapter block buttons; manage classes edit / delete; Arabic + English, dark + light. NEXT = fix any error CS.
+
+Release 227 (Windows 0.9.125; Android and iPhone unchanged) - 2026-12-06
+  - WINDOWS ONLY. Owner decisions on the before / after preview: item 1 (five buttons) and item 2 (header + buttons) go back / stay as follows, items 3 and 4 stay as "after".
+  - ITEM 1 BACK TO THE OLD LOOK: Views/Student/ContentGate.cs is exactly the release 224 file again (DepthCard squares with decor, spring, float). Nothing else touched there.
+  - SHADOWS BACK: Ui.Spring is the release 224 code again (the hover animates the drop shadow, lift 5 px, 2.5 %, spring) for rows, video cards and student cards. If long lists lag, lower the blur numbers in Hover() / Rest().
+  - ITEM 2 KEPT + POLISHED (KindKit): the header now slides in from the top and fades in; the pill, the round "+" and the new round icon buttons grow 6 % under the pointer and squeeze when pressed (render transform only).
+  - ITEMS 3 + 4 KEPT as in 225 (light pop-up frame + dim layer, GlassTiles.Open with render transforms, Transitions previews still / hover-only).
+  - THE INSIDE OF THE PAGES REBUILT: new list row KindKit.Item (accent icon disc, title, optional gold badge, small line, round icon buttons, hover = edge + colour, rises in one after the other, no heavy shadow)
+    on teacher Announcements (round edit button + delete), Manage classes (icon + round edit button + delete), PDF books / files, the chapter rows of Courses, and student PDF lists;
+    new KindKit.Note = the student's announcement card (accent edge, date chip, title, text). Videos keep their picture cards.
+  - Files: Views/Student/KindKit.cs, Views/Student/ContentGate.cs (restored), Views/Student/Ui.cs (Spring restored), Views/Student/CoursesPage.xaml.cs, Views/Teacher/TeacherShell.cs, NexoraEdu.csproj (0.9.125), VERSION.
+  - NOT compiled or run here. OWNER TEST: the five buttons look as before; open each place: header slides in, rows rise in, round edit / delete buttons work, tap a PDF / announcement row; student announcements; Manage classes edit button opens the edit sheet.
+
+Release 226 (Windows 0.9.124; Android and iPhone unchanged) - 2026-12-06
+  - WINDOWS ONLY. Continues 225 (inside the content places + lag):
+  - Manage classes: the "add class" bar is now the new pill (KindKit.Pill) at the end of the title line, like Videos / PDF / Announcements.
+  - Ui.Spring (every clickable row, video card and student card): the hover no longer animates the drop shadow (its blur radius changed on every hovered card = a big cost in long lists); the lift is smooth (3 px, 1.5 %, no overshoot), press 2 %, entrance unchanged.
+  - Files: Views/Student/Ui.cs, Views/Teacher/TeacherShell.cs, NexoraEdu.csproj (0.9.124), VERSION. NOT compiled or run here.
+    OWNER TEST: hover over long lists (students, PDF, videos) = smooth; Manage classes shows the pill and it opens the add-class sheet.
+
+Release 225 (Windows 0.9.123; Android and iPhone unchanged) - 2026-12-06
+  - WINDOWS ONLY. Owner request: rebuild the five content places (videos, courses, PDF, announcements, manage classes) with nicer buttons, rebuild the pop-up that opens when a button is tapped,
+    and rebuild the animations of Settings > Transitions (the choices stay, the drawing is new) because they looked bad and made the machine hang.
+  - THE FIVE BUTTONS (ContentGate, teacher 3 + 2, student 2 + 2): rebuilt. Plain rounded cards: accent icon disc, title, count chip, round arrow, faint icon watermark, one soft accent light.
+    No DepthCard, no layered shadows, no float loop, nothing runs while idle. Hover = card colour + edge + 2 % grow, press = small squeeze, entrance = fade + rise 12 px one after the other.
+  - THE INSIDE OF THE FIVE PLACES: new shared header (Views/Student/KindKit.cs: round back button, accent icon disc, title, count chip) on teacher Videos / Courses / PDF / Announcements / Manage classes
+    and on the student kind screen. The round "+" and the "+ chapter / + lesson" pills are new buttons (KindKit.Plus / KindKit.Pill: accent gradient, hover / press = opacity only, one cached template).
+    Ui.RoundPlus and Ui.AddPill now return these, so every place that used them has the new look.
+  - THE POP-UP THAT OPENS FROM A BUTTON (GlassTiles.Open): the glass is one window-sized rectangle moved and scaled with a render transform (starts exactly on the tapped button, ends on the window).
+    Before, it animated Width / Height / Margin / corner radius, which measured the whole window on every frame = the hang. The Opening choices (grow / rise / fade / none) still work.
+  - POP-UPS (Ui.GlassFrame): one rounded card + a three-ring soft shadow (no 36 px blurred shadow, no sheen / glow layers); drawn once as a picture while it opens. The live Gaussian blur of the whole window
+    behind a pop-up (animated, on top of the moving background) is replaced by one dim layer (Ui.BlurOn / BlurOff names kept). The Pop-ups choices still work.
+  - SETTINGS > TRANSITIONS: no moving background under the page; the cards are plain (no drop shadow); every card shows a STILL picture and only the card under the pointer plays, only while the pointer is on it
+    (before ~40 previews looped forever at once). "Try it now" is unchanged.
+  - Files: Views/Student/KindKit.cs (new), Views/Student/ContentGate.cs, Views/Student/Ui.cs, Views/Student/CoursesPage.xaml.cs, Views/Teacher/TeacherShell.cs, Views/GlassTile.cs, Views/TransitionsPage.cs, NexoraEdu.csproj (0.9.123), VERSION.
+  - NOT compiled or run here (no .NET SDK): GitHub Actions is the first compile, send any 'error CS' / XAML lines. Brace balance checked.
+    OWNER TEST: teacher Content tab (5 buttons) + student Courses (4): look, hover, press, tap = the screen opens smoothly and the machine does not hang; each inside page header + the new "+" / pills;
+    open any pop-up (add video, add lesson ...) = dim behind, no lag; Settings > Transitions: still pictures, move the pointer over a card = it plays, leave = still; all four tabs; dark + light, Arabic + English.
+    If the arrow glyph looks wrong in Arabic, swap the two keys in ContentGate (arrowIcon).
+
+Release 224 (Windows 0.9.122; Android and iPhone unchanged) - 2026-12-06
+  - WINDOWS ONLY. Owner request, two things (done first, more to come):
+  - THE CAPSULE OF THE OWNER'S WEBSITE (the bottom bar of سجل الأستاذ.html) is now the all / activated / not activated bar of the teacher's Students tab (Ui.Segmented, so the Settings background picker has it too):
+    a see-through accent capsule with an accent edge, slides with the same springy overshoot (550 ms, BackEase = the website's cubic-bezier .34,1.75,.5,1) and squeezes while it lands
+    (scale 1.18 x .9, .97 x 1.05, 1.04 x .98, 1 in 560 ms = the website's keyframes); texts are muted when not chosen. The look of the thumb changed from a solid accent to the website's see-through capsule.
+  - DROP SHADOW + SPRING ANIMATION LIKE THE STUDENT'S CLASS CARDS on every clickable card / row that used the old CardLift hover: new Ui.Spring = pointer on = the card springs up 5 px and grows 2.5 %, its shadow spreads and darkens,
+    press = a small squeeze that springs back, and it rises in (fade + move up, one after the other in a list) when it appears. Applied to Ui.Row (lists, settings rows, history ...), Ui.LessonCard (video cards) and the teacher's student cards.
+    The Card style already has the drop shadow. Not applied (still as before): the side bar tabs, the big DepthCard squares (they already have their own), buttons.
+  - Files: Views/Student/Ui.cs, Views/Teacher/TeacherShell.cs, NexoraEdu.csproj (0.9.122), VERSION.
+  - NOT compiled or run here. OWNER TEST: Students tab: pick all / activated / not activated = the capsule slides with a bounce and squeezes, text colours follow, dark + light, Arabic + English; hover / press a row or video card = spring lift, shadow grows; lists with many cards stay smooth (if not: remove the Spring call in Ui.Row).
+
+Release 223 (Windows 0.9.121; Android and iPhone unchanged) - 2026-12-06
+  - WINDOWS ONLY. Owner request, six things:
+  - SIDE BAR NO LONGER EATS WHAT IS INSIDE IT: the small bar cut the class disc / photo / logo at the left and right. Cause: the small card kept a 1 px edge + 4 px padding round a 40 px picture inside a 48 px room, the card clipped it,
+    and the bar itself clipped to its exact rectangle. Now the small card has no edge / padding / shadow and the row is centred; the bar's clip is its rectangle + 8 px (30 px for the glow shape), so only the fading texts are stopped, never a round picture.
+  - THE LOGO AND THE PHOTOS SIT ABOVE THE BAR AND FOLLOW IT: the star is gone; the top is now the PLATFORM LOGO (new Views/BrandLogo.cs = the flask with the atom of the sign-in screen / app icon, in the theme colours) on student, teacher and admin.
+    Small bar: the logo block and the photo / class disc are centred on the bar's centre line, shrink to 90 % with the bar and grow back with it (260 ms, GlassSidebar.Pictures / Zoom).
+  - FIVE MORE SIDE BAR SHAPES (18 in all, Settings > Transitions > Side bar > More shapes): leaf, door arch, glass bubble, double line (a second accent line inside), coloured glow. Texts in Core/StringsExtra.cs (fxs_leaf, fxs_arch, fxs_bubble, fxs_double, fxs_glow).
+  - TWO MORE MOVING BACKGROUNDS OF DOTS (5 in all, Settings > Themes > Moving background): "Dot ripple" (a loose grid of dots, a slow diagonal wave of light runs through it) and "Floating dots" (glowing dots that drift up, sway and fade over two soft lights).
+    Prefs.BgStyle 3 / 4. Texts bg_dots_ripple, bg_dots_float. Ui.Segmented got an optional maxWidth (the bar of five choices is 680 wide).
+  - STUDENTS (teacher): the activation switch stays where it is. Before, every pick of all / activated / not activated rebuilt the whole list, so each switch played its slide again (and "all" did not). Now each card is built once and the filters, the search and the class box only show / hide it.
+    The order is set once when the tab opens (not activated first, then by name); a student you switch stays in his place until the tab is opened again.
+  - STUDENTS (teacher): in the code row the code (or "Generate code"), "New code" and "Edit" are real buttons now (the code = accent pill, the other two = soft outlined buttons, new style SoftButton, Ui.SmallButton), no longer plain words.
+  - Files: Views/BrandLogo.cs (new), Views/GlassSidebar.cs, Views/Student/StudentShell.xaml, Views/TransitionFx.cs, Views/TransitionsPage.cs, Views/AmbientFx.cs, Views/ThemesPage.cs, Views/Student/Ui.cs,
+    Views/Teacher/TeacherShell.cs, Themes/Styles.xaml, Core/StringsExtra.cs, NexoraEdu.csproj (0.9.121), VERSION.
+  - NOT compiled or run here (no .NET SDK): GitHub Actions is the first compile, send any 'error CS' / XAML lines. Brace balance + XAML well-formedness checked.
+    OWNER TEST: close / open the bar on student, teacher, admin (logo, class disc, photo whole, not cut, centred, Arabic + English, dark + light, every shape); the logo looks right on the bar; the five new shapes; the two new backgrounds (dark + light, window stays smooth;
+    if slow lower RippleMax / FloatDotCount in Views/AmbientFx.cs); teacher Students: switch all / activated / not activated several times = no switch moves; tap a switch in "activated" = the card leaves after a moment; the code row shows buttons.
+
+Release 222 (Windows 0.9.120; Android and iPhone unchanged) - 2026-12-06
+  - WINDOWS ONLY. Owner request: both background designs in Settings, switchable, plus a third.
+  - Settings > Themes screen (the Themes row of Settings) has a new row "Moving background" with a sliding 3-way bar: Classic (the original lights, dashed circles, rising shapes = DEFAULT, as before),
+    Ribbons (dot grid + slanted light bands + rising glass squares = the design of release 220), Waves (NEW: a soft glow, three layers of slowly flowing waves along the bottom, twinkling stars).
+    A pick applies at once behind every screen (AmbientFx.Refresh) and is kept between runs (Prefs.BgStyle, key bg_style: 0 / 1 / 2).
+  - GlassAurora (the four round orbs under it) is unchanged in all three.
+  - New texts (Windows only, Arabic + English): bg_title, bg_classic, bg_ribbons, bg_waves in Core/StringsExtra.cs.
+  - Files: Views/AmbientFx.cs, Views/ThemesPage.cs, Core/Prefs.cs, Core/StringsExtra.cs, NexoraEdu.csproj (0.9.120), VERSION.
+  - NOT compiled or run here (no .NET SDK): GitHub Actions is the first compile, send any 'error CS' lines.
+    OWNER TEST: Themes screen, pick each design: it changes at once behind the page; close the page and check Home, Courses, teacher screens; dark + light; restart keeps the choice; Themes page still fits at 1000 x 650.
+
+Release 221 (Windows 0.9.119; Android and iPhone unchanged) - 2026-12-06
+  - WINDOWS ONLY. Owner: the background redesign of release 220 was NOT what he meant. PUT BACK the original designs (rings, dashed circles, dots, lines, drifting lights): Views/AmbientFx.cs and Views/GlassAurora.xaml are exactly as in release 219.
+  - Everything else of release 220 stays (raised Card shadow, 5 true squares 3 + 2 for the teacher Content tab, 4 squares 2 + 2 for the student).
+  - Which background the owner really wanted to change is still open: asked him (an HTML preview of the old and the new design was made so he can point at it).
+  - NOT compiled or run here. Files: Views/AmbientFx.cs, Views/GlassAurora.xaml, NexoraEdu.csproj (0.9.119), VERSION.
+
+Release 220 (Windows 0.9.118; Android and iPhone unchanged) - 2026-12-06
+  - WINDOWS ONLY. Owner request, three things:
+  - THE BLENDED BACKGROUNDS ARE REDESIGNED (same colours p1 / p2 / gold): AmbientFx is now a fine dot grid that fades at the edges + three slanted light bands that slide and breathe + a few rounded glass squares that rise, turn and fade
+    (the old drifting lights, dashed circles and rising dots / stars are gone). GlassAurora's four round orbs are now wide slanted soft ellipses (different angles).
+  - EVERY PANEL IS MORE RAISED: the "Card" style shadow is stronger (blur 26, depth 8, 34 %). If long lists feel heavy, lower BlurRadius or remove the Effect setter (Themes/Styles.xaml, Card).
+  - THE CONTENT SQUARES ARE TRUE SQUARES AND FIT THE WINDOW (no scrolling): new ContentGate (Views/Student/ContentGate.cs) = DepthCard squares laid out 3 on top + 2 below for the TEACHER's Content tab
+    (Videos, Courses, PDF, Announcements, Manage classes = 5) and 2 + 2 for the STUDENT's Courses tab (4). The side follows the window (150 to 340 px); a small square keeps icon + name + number, the "Open" pill shows from about 215 px.
+    The teacher's old rectangular tiles (UniformGrid + Tile) in CategorySquares are replaced; the page title is in the top pill.
+  - Files: Views/AmbientFx.cs, Views/GlassAurora.xaml, Views/Student/ContentGate.cs, Views/Student/CoursesPage.xaml.cs, Views/Student/LineIcons.cs (Key public), Views/Teacher/TeacherShell.cs, Themes/Styles.xaml, NexoraEdu.csproj (0.9.118), VERSION.
+  - NOT compiled or run here (no .NET SDK): GitHub Actions is the first compile, send any 'error CS' / XAML lines. Brace balance + XAML well-formedness checked.
+    OWNER TEST: teacher Content tab = 5 squares (3 + 2), all visible at 1000 x 650 and at full screen with no scroll bar, tap each = opens + back; student Courses = 4 squares; new background looks right in dark + light, flat + gradient; window stays smooth.
+
+Release 219 (Windows 0.9.117; Android and iPhone unchanged) - 2026-12-06
+  - WINDOWS ONLY. Owner request (student side), two things:
+  - THE PLACE OF THE CONTENT (Courses tab) IS REBUILT: the row of small tabs + the list under it is gone. The tab is now a FULL page of FOUR BIG CARDS (Courses / Videos / PDF / Announcements) that fill the window,
+    each one the same DepthCard as the teacher's class cards (spring rise, layered drop shadow, light inside, slow float on hover, press squeeze, entrance one after the other, "card grows into the screen" on tap),
+    with a round line icon, the name, the item count, an "Open" pill and faint shapes behind (big icon, rings, dots, star). 4 in a row, 2 x 2 when the window is narrow.
+  - A tap opens that kind's list as a screen of its own with the back chevron (back = the four cards). The quick search (chapter) goes straight into the Courses list (CoursesPage.AutoOpen).
+  - THE RAISED LOOK FOR EVERY PANEL: the "Card" style now has a soft drop shadow (blur 18, depth 5, 26 %), so all panels sit above the background like the class cards.
+    If scrolling long lists feels heavy, lower BlurRadius in Themes/Styles.xaml (Card) or remove the Effect setter there.
+  - New texts (Windows only, Arabic + English): content_unit, content_open in Core/StringsExtra.cs.
+  - Files: Views/Student/ContentGate.cs (new), Views/Student/CoursesPage.xaml(.cs), Views/Student/StudentShell.xaml.cs, Themes/Styles.xaml, Core/StringsExtra.cs, NexoraEdu.csproj (0.9.117), VERSION.
+  - Not done: the teacher's own Videos / PDF / Announcements tabs keep their old look (they are separate side-bar tabs, not one place).
+  - NOT compiled or run here (no .NET SDK): GitHub Actions is the first compile, send any 'error CS' / XAML lines. Brace balance and XAML well-formedness checked.
+    OWNER TEST: Courses tab = four cards filling the window (dark + light, Arabic + English, 1000 x 650); tap each = opens its list, back = the cards; quick search to a chapter; panels everywhere look raised; scrolling Videos / Courses with many cards stays smooth.
+
+Release 218 (Windows 0.9.116; Android and iPhone unchanged) - 2026-12-06
+  - WINDOWS ONLY. The moving background of the class gate (drifting lights, slow dashed shapes, small rising shapes = AmbientFx) is now behind EVERY screen: student, teacher, admin, sign-in, OTP, Settings, Themes, Transitions.
+  - How: one AmbientFx layer in MainWindow.xaml (x:Name="Ambient", right after the orbs, behind the page host); removed from TeacherShell.HomeTab so it is not doubled; added to the four pages that paint their own opaque background (OtpView, SettingsPage, ThemesPage, TransitionsPage).
+  - It still stops when the window is behind / minimised (same rule as before). Not added to the splash and the video window (the video window is black on purpose).
+  - VERSION FIX (plain mistake, owner asked): VERSION said windows=0.9.113 but NexoraEdu.csproj already said 0.9.115. Trusted the code and went forward: both now 0.9.116. Package renamed NexoraEdu-All-v218.zip. Removed tools/__pycache__.
+  - Files: MainWindow.xaml, Views/Teacher/TeacherShell.cs, Views/OtpView.cs, Views/SettingsPage.cs, Views/ThemesPage.cs, Views/TransitionsPage.cs, NexoraEdu.csproj, VERSION.
+  - NOT compiled or run here (no .NET SDK): GitHub Actions is the first compile, send any 'error CS' / XAML lines.
+    OWNER TEST: the same animation shows on Home, Courses, Videos, Settings, Themes, Transitions, teacher and admin screens, light + dark, flat + gradient; check the window stays smooth (if slow, lower ParticleCount in Views/AmbientFx.cs).
+
 Release 217 (Windows 0.9.113; Android and iPhone unchanged) - 2026-12-06
   - WINDOWS ONLY. Teacher side, from the owner's photos.
   - THE ROUND "+" (videos, PDF): it was a PrimaryButton with 16 px padding on each side of a 48 px button, so the 22 px icon was squeezed and cut. New style FabButton (Themes/Styles.xaml) = a full circle, no padding, icon exactly in the middle; helper Ui.RoundPlus.
